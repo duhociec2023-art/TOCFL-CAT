@@ -1,6 +1,6 @@
 // Thanh menu, đăng nhập Google và chân trang dùng chung. Thêm vào cuối <body> của mỗi trang:
 //   <script src="(đường dẫn tới)/assets/site.js" data-page="bo-thu"></script>
-// data-page:  home | kiem-tra | bo-thu | luyen-thi | tai-lieu (để tô sáng mục đang xem)
+// data-page:  home | lo-trinh | kiem-tra | bo-thu | luyen-thi | tai-lieu (để tô sáng mục đang xem)
 // data-foot="0":         không hiện chân trang (trang làm bài)
 // data-login="required": phải đăng nhập Google mới xem được nội dung trang
 // Link tải file có thuộc tính data-need-login (vd. <a href="x.xlsx" download data-need-login>):
@@ -34,6 +34,7 @@ var GOOGLE_CLIENT_ID = "791697607611-n8s3otagtr7d9cosse03rsc9r2fj3bvn.apps.googl
   // ---------- Thanh menu ----------
   var NAV = [
     ["home", "", "Trang chủ"],
+    ["lo-trinh", "lo-trinh/", "Lộ trình học"],
     ["kiem-tra", "kiem-tra/", "Kiểm tra đầu vào"],
     ["bo-thu", "bo-thu/", "Học bộ thủ"],
     ["luyen-thi", "luyen-thi/", "Luyện thi TOCFL"],

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lộ trình học tiếng Trung</title>
+<meta name="description" content="Lộ trình 5 giai đoạn học tiếng Trung phồn thể, từ số 0 đến TOCFL B1–C1, kèm mốc kiểm tra và cách học mỗi tuần.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Lộ trình: dải 3 con số → 5 giai đoạn dọc theo một đường, giữa hai giai đoạn là "mốc qua cửa" → lịch một tuần → lời dặn.
+   Sửa nội dung: sửa chữ trong từng <article class="phase">; thêm giai đoạn: chép một khối phase + một khối gate. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:16px;padding-block:28px 0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{margin:6px 0 8px;font-family:var(--f-display);font-size:clamp(28px,4.5vw,42px);line-height:1.15;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:26px;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+.by{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.han{font-family:var(--f-zh)}
+
+/* ba con số tóm tắt */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.fact b{display:block;font-family:var(--f-num);font-size:26px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.fact span{font-size:14px;color:var(--muted)}
+@media (max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* đường lộ trình */
+.road{list-style:none;margin:32px 0 0;padding:0;position:relative}
+.road::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.road>li{position:relative;padding-left:64px}
+.num{position:absolute;left:0;top:18px;width:48px;height:48px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--f-num);font-weight:600;font-size:18px;color:var(--accent)}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px 24px}
+.phase.key{border:2px solid var(--brand);background:var(--accent-soft)}
+li.is-key .num{background:var(--brand);border-color:var(--brand);color:#fff}
+.phase h3{margin:0;font-size:20px;line-height:1.3}
+.phase .lv{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:3px}
+.phase.key .lv{background:var(--brand);color:#fff}
+.meta{margin:4px 0 10px;font-size:14px;color:var(--muted)}
+.phase ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
+.side{border-left:1px solid var(--line);padding-left:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.side small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.side b{font-size:15px;line-height:1.4}
+.side a{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.side a:hover{text-decoration:underline}
+@media (max-width:720px){.phase{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}}
+
+.gate{position:relative;padding:14px 0 14px 64px}
+.gate::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;transform:rotate(45deg);background:var(--gold);border-radius:3px}
+.gate p{margin:0;font-size:15px}
+.gate p b{color:var(--accent)}
+
+section.sec{margin-top:44px}
+.sub{margin:0 0 16px;color:var(--muted)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.tips{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.tip h3{margin:0 0 6px;font-size:17px}
+.tip p,.tip ul{margin:0;color:var(--muted);font-size:15px}
+.tip ul{padding-left:20px}
+.tip .eg{font-family:var(--f-zh);color:var(--ink)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="eyebrow">Tiếng Trung Phồn Thể TOCFL</span>
+  <h1>Lộ trình học tiếng Trung từ số 0 đến TOCFL</h1>
+  <p class="lede">Em đi lần lượt 5 giai đoạn. Mỗi giai đoạn có một mốc kiểm tra: đạt mốc thì mới lên giai đoạn sau, giống xây nhà phải xong móng mới xây tường.</p>
+  <p class="by">Biên soạn: cô Vũ Thị Lâm (<span class="han">武氏林</span>) · Sách chính: <span class="han">當代中文課程</span></p>
+
+  <div class="facts">
+    <div class="fact"><b>720–960</b><span>giờ học để đạt B1 khi học ở Việt Nam</span></div>
+    <div class="fact"><b>9–12 tháng</b><span>nếu học đều 20 giờ mỗi tuần (lớp + tự học)</span></div>
+    <div class="fact"><b>B1</b><span><span class="han">進階級</span>: mốc an toàn để theo kịp bài giảng đại học ở Đài Loan</span></div>
+  </div>
+
+  <ol class="road" aria-label="Năm giai đoạn">
+    <li>
+      <span class="num" aria-hidden="true">0</span>
+      <article class="phase">
+        <div>
+          <h3>Khởi động</h3>
+          <p class="meta">Tuần 1–3 · 30–40 giờ · phần phát âm đầu Cuốn 1</p>
+          <ul>
+            <li>4 thanh điệu, thanh nhẹ, biến điệu của <span class="han">一</span>, <span class="han">不</span> và thanh 3</li>
+            <li>Pinyin là chính, biết đọc thêm chú âm (ㄅㄆㄇㄈ)</li>
+            <li>50 bộ thủ hay gặp, viết chữ phồn thể đúng thứ tự nét</li>
+            <li>Cài bộ gõ pinyin phồn thể trên điện thoại</li>
+          </ul>
+        </div>
+        <div class="side"><small>Dùng để</small><b>Nền móng phát âm và chữ viết</b><a href="../bo-thu/">Học 214 bộ thủ →</a></div>
+      </article>
+    </li>
+    <li class="gate"><p><b>Mốc qua cửa:</b> nghe và viết pinyin đúng 16/20 âm tiết · viết đúng 30 bộ thủ.</p></li>
+
+    <li>
+      <span class="num" aria-hidden="true">1</span>
+      <article class="phase">
+        <div>
+          <h3>Sơ cấp <span class="lv"><span class="han">入門級</span> A1</span></h3>
+          <p class="meta">Tháng 1–3 (tính cả giai đoạn 0) · Cuốn 1 · 500 từ</p>
+          <ul>
+            <li>Tự giới thiệu, mua sắm, hỏi đường, nói giờ giấc, sở thích</li>
+            <li><span class="han">是 / 有 / 在</span>, câu hỏi <span class="han">嗎、呢、什麼</span>, lượng từ, <span class="han">的</span></li>
+            <li>Mỗi ngày 15–20 từ mới bằng thẻ ghi nhớ, đọc to bài khóa 5 lần</li>
+          </ul>
+        </div>
+        <div class="side"><small>Dùng để</small><b>Giao tiếp sinh hoạt cơ bản</b><a href="../kiem-tra/">Kiểm tra đầu vào (Mini-CAT) →</a></div>
+      </article>
+    </li>
+    <li class="gate"><p><b>Mốc qua cửa:</b> thi thử CAT đạt từ 355 Nghe / 355 Đọc · nói liền 1 phút tự giới thiệu.</p></li>
+
+    <li>
+      <span class="num" aria-hidden="true">2</span>
+      <article class="phase">
+        <div>
+          <h3>Cơ bản <span class="lv"><span class="han">基礎級</span> A2</span></h3>
+          <p class="meta">Tháng 4–6 · Cuốn 2 · 1.000 từ</p>
+          <ul>
+            <li>Kể việc đã làm, so sánh, nói kế hoạch, đọc đoạn văn ngắn</li>
+            <li><span class="han">比、過、得、把</span>, bổ ngữ kết quả và xu hướng</li>
+            <li>Viết nhật ký 5–8 câu mỗi ngày</li>
+          </ul>
+        </div>
+        <div class="side"><small>Dùng để</small><b>Mức tối thiểu nhiều trường yêu cầu</b><a href="../luyen-thi/">Luyện Band A theo dạng bài →</a></div>
+      </article>
+    </li>
+    <li class="gate"><p><b>Mốc qua cửa:</b> thi thử CAT đạt từ 435 Nghe / 450 Đọc · có thể thi thật lấy chứng chỉ A2.</p></li>
+
+    <li class="is-key">
+      <span class="num" aria-hidden="true">3</span>
+      <article class="phase key">
+        <div>
+          <h3>Trung cấp <span class="lv"><span class="han">進階級</span> B1</span></h3>
+          <p class="meta">Tháng 7–10 · Cuốn 3 – đầu Cuốn 4 · 2.500 từ</p>
+          <ul>
+            <li>Đọc thông báo, thư; nghe hội thoại dài; nêu ý kiến có lý do</li>
+            <li>Cặp từ nối: <span class="han">雖然…但是、不但…而且、除了…以外、只要…就</span></li>
+            <li>Đọc 300–500 chữ mỗi ngày, thi thử CAT 2 tuần một lần</li>
+          </ul>
+        </div>
+        <div class="side"><small>Dùng để</small><b>Mục tiêu du học an toàn</b><a href="../luyen-thi/">Luyện Band B và thi thử CAT →</a></div>
+      </article>
+    </li>
+    <li class="gate"><p><b>Mốc qua cửa:</b> thi thử CAT đạt từ 480 Nghe / 490 Đọc <b>hai lần liên tiếp</b> → đăng ký thi thật.</p></li>
+
+    <li>
+      <span class="num" aria-hidden="true">4</span>
+      <article class="phase">
+        <div>
+          <h3>Cao cấp <span class="lv"><span class="han">高階級</span> B2 → <span class="han">流利級</span> C1</span></h3>
+          <p class="meta">Từ tháng 11, thêm 6–18 tháng · Cuốn 4–6, báo, radio · 5.000–8.000 từ</p>
+          <ul>
+            <li>Đọc báo Đài Loan, nghe bản tin, bàn về vấn đề xã hội</li>
+            <li>Thành ngữ, tục ngữ, từ văn viết <span class="han">之、於、以、為</span></li>
+            <li>Mỗi tuần 10 thành ngữ, mỗi câu đặt 1 ví dụ của riêng em</li>
+          </ul>
+        </div>
+        <div class="side"><small>Dùng để</small><b>Khoa yêu cầu cao, học thạc sĩ</b><a href="../tai-lieu/">Thành ngữ, ngữ pháp, từ vựng →</a></div>
+      </article>
+    </li>
+    <li class="gate"><p><b>Mốc:</b> B2 thi thử đạt từ 555 / 570 · C1 đạt từ 600 / 610.</p></li>
+  </ol>
+
+  <p class="by">Điểm thi thử là thang 700 của bài CAT (Nghe / Đọc). Mỗi trường, mỗi khoa yêu cầu cấp khác nhau: hỏi cô hoặc IEC trước khi chọn mục tiêu.</p>
+
+  <section class="sec" aria-labelledby="tuan">
+    <h2 id="tuan">Một tuần học mẫu (20 giờ)</h2>
+    <p class="sub">Học mỗi ngày một ít nhớ lâu hơn học dồn cuối tuần.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Ngày</th><th>Trên lớp</th><th>Tự học ở nhà</th></tr></thead>
+        <tbody>
+          <tr><td>Thứ 2</td><td>3 giờ: bài mới</td><td>Thẻ từ mới 30 phút · đọc to bài khóa 30 phút</td></tr>
+          <tr><td>Thứ 3</td><td>—</td><td>Thẻ từ · viết chữ + 5 câu · nghe và nói nhại theo, mỗi việc 30 phút</td></tr>
+          <tr><td>Thứ 4</td><td>3 giờ: ngữ pháp, luyện nói</td><td>Thẻ từ 30 phút · bài tập trong sách 30 phút</td></tr>
+          <tr><td>Thứ 5</td><td>—</td><td>Thẻ từ 30 phút · luyện theo dạng bài trên web 1 giờ</td></tr>
+          <tr><td>Thứ 6</td><td>3 giờ: đọc, nghe, kiểm tra nhỏ</td><td>Sửa lỗi sai trong bài kiểm tra 30 phút</td></tr>
+          <tr><td>Thứ 7</td><td>—</td><td>Ôn toàn bộ từ trong tuần 1 giờ · viết nhật ký 1 giờ</td></tr>
+          <tr><td>Chủ nhật</td><td>—</td><td>Xem phim, video Đài Loan có phụ đề tiếng Trung 1 giờ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="dan">
+    <h2 id="dan">Cô dặn em</h2>
+    <p class="sub">Những lỗi người Việt hay gặp nhất, biết trước thì tránh được.</p>
+    <div class="tips">
+      <article class="tip"><h3>Thanh điệu không phải dấu tiếng Việt</h3><p>Thanh 3 xuống thấp rồi mới lên, không phải dấu hỏi. Thanh 4 rơi mạnh từ cao, không phải dấu huyền. Hay nhầm nhất là thanh 2 và thanh 3.</p></article>
+      <article class="tip"><h3>Hán Việt để đoán nghĩa, không để đọc</h3><p><span class="eg">便宜</span> không phải "tiện nghi" mà là <b>rẻ</b>; <span class="eg">生氣</span> là <b>tức giận</b>; <span class="eg">東西</span> là <b>đồ vật</b>. Luôn kiểm tra nghĩa trong câu.</p></article>
+      <article class="tip"><h3>Đừng dịch từng chữ</h3><ul><li><span class="eg">我很忙</span>, không nói <span class="eg">我是很忙</span></li><li><span class="eg">我在圖書館讀書</span>: nơi chốn trước động từ</li><li><span class="eg">我的朋友</span>: "của tôi" đứng trước</li></ul></article>
+      <article class="tip"><h3>Dùng từ Đài Loan</h3><p><span class="eg">捷運</span> (không phải 地鐵), <span class="eg">計程車</span>, <span class="eg">機車</span>, <span class="eg">腳踏車</span>, <span class="eg">網路</span>. Video trên mạng hay dùng từ đại lục, em chú ý.</p></article>
+      <article class="tip"><h3>Khi thi CAT</h3><ul><li>Không quay lại câu trước, câu bỏ trống tính sai: luôn chọn một đáp án.</li><li>Câu khó dần là tin tốt: máy đang đẩy em lên cấp cao hơn.</li><li>Phần Đọc khoảng 1 phút 40 giây mỗi câu, đừng sa lầy.</li></ul></article>
+      <article class="tip"><h3>Nói sai vẫn nói</h3><p>Cô chỉ sửa được những gì em nói ra. Giữ một sổ lỗi sai: câu sai, câu đúng, lý do, và ôn lại trước mỗi lần thi thử.</p></article>
+    </div>
+  </section>
+</main>
+<script src="../assets/site.js" data-page="lo-trinh"></script>
+</body>
+</html>
